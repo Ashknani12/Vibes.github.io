@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مرجع الإجابات المحدّث - وزارة الداخلية | FiveM vRP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        moi: {
+                            dark: '#060d1f',
+                            navy: '#0a1633',
+                            blue: '#11224d',
+                            gold: '#d4af37',
+                            goldLight: '#f3d06b',
+                            goldDark: '#aa8822',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #060d1f;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.09) 0%, transparent 42%),
+                radial-gradient(circle at 85% 85%, rgba(17, 34, 77, 0.65) 0%, transparent 52%),
+                linear-gradient(135deg, #060d1f 0%, #0a1633 100%);
+            min-height: 100vh;
+            color: #f8fafc;
+        }
+
+        .glass-card {
+            background: rgba(10, 22, 51, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060d1f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e3a8a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+    </style>
+</head>
+<body class="flex flex-col justify-between selection:bg-moi-gold selection:text-moi-dark">
+
+    <!-- الشريط العلوي الرسمي -->
+    <header class="border-b border-moi-gold/30 bg-moi-navy/90 backdrop-blur-md sticky top-0 z-40 shadow-lg">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 sm:gap-4">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-moi-gold via-moi-goldLight to-moi-goldDark p-0.5 shadow-lg flex-shrink-0">
+                    <div class="w-full h-full bg-moi-dark rounded-full flex items-center justify-center relative">
+                        <i class="fa-solid fa-shield-halved text-moi-gold text-xl sm:text-2xl"></i>
+                        <i class="fa-solid fa-star text-moi-goldLight text-[8px] absolute top-2"></i>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="text-lg sm:text-xl font-extrabold text-white tracking-wide">وزارة الداخلية</h1>
+                        <span class="text-[11px] font-black px-2 py-0.5 rounded bg-moi-gold/20 text-moi-gold border border-moi-gold/40">vRP • النسخة الثانية</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-moi-gold font-semibold">مرجع الأسئلة والإجابات المحدّث • الرول بلاي والراديو</p>
+                </div>
+            </div>
+
+            <div class="hidden sm:flex items-center gap-2 bg-moi-blue/60 border border-moi-gold/30 px-3 py-1.5 rounded-full text-xs text-slate-300">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>22 سؤال وإجابة معتمدة</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- الحاوية الرئيسية -->
+    <main class="flex-grow p-4 sm:p-6 my-4">
+        <div class="max-w-4xl mx-auto space-y-6">
+
+            <!-- نظام التنبيهات -->
+            <div id="toast-notification" class="fixed bottom-5 left-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none max-w-sm">
+                <div class="bg-moi-navy border-r-4 border-moi-gold text-white px-5 py-3.5 rounded-lg shadow-2xl flex items-center gap-3">
+                    <i id="toast-icon" class="fa-solid fa-circle-info text-moi-gold text-lg flex-shrink-0"></i>
+                    <span id="toast-message" class="text-sm font-semibold">رسالة تنبيه</span>
+                </div>
+            </div>
+
+            <!-- بطاقة التحكم والبحث -->
+            <section class="glass-card rounded-2xl p-5 sm:p-7">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-black text-white mb-1">دليل الإجابات السريع (النسخة الثانية)</h2>
+                        <p class="text-xs sm:text-sm text-slate-300">
+                            أسئلة الرول بلاي والمفاهيم العسكرية في القسم الأول وبروتوكولات الراديو في القسم الثاني مع إمكانية البحث وإخفاء الإجابات للمذاكرة.
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <button id="toggle-answers-btn" type="button"
+                            class="px-4 py-2 rounded-xl bg-moi-blue hover:bg-blue-900 border border-moi-gold/40 text-moi-gold font-bold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer">
+                            <i id="toggle-answers-icon" class="fa-solid fa-eye-slash"></i>
+                            <span id="toggle-answers-text">إخفاء الإجابات</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- البحث والفلترة -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="sm:col-span-2 relative">
+                        <i class="fa-solid fa-magnifying-glass text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 text-sm"></i>
+                        <input id="search-input" type="text" placeholder="ابحث عن سؤال أو مصطلح مثل: VDM، RDM، LAR، مواطن، رتبة، راديو، غفوة..."
+                            class="w-full bg-moi-dark/90 border border-slate-700 focus:border-moi-gold rounded-xl pr-10 pl-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none">
+                    </div>
+
+                    <div class="flex items-center gap-1.5 bg-moi-dark/80 p-1 rounded-xl border border-slate-800">
+                        <button type="button" data-filter="all"
+                            class="filter-btn flex-1 py-2 px-2.5 rounded-lg text-xs font-extrabold bg-moi-gold text-moi-dark transition cursor-pointer">
+                            الكل (22)
+                        </button>
+                        <button type="button" data-filter="1"
+                            class="filter-btn flex-1 py-2 px-2.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
+                            رول بلاي (12)
+                        </button>
+                        <button type="button" data-filter="2"
+                            class="filter-btn flex-1 py-2 px-2.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
+                            الراديو (10)
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قائمة الأسئلة والإجابات -->
+            <section id="qa-list" class="space-y-4"></section>
+
+        </div>
+    </main>
+
+    <!-- التذييل -->
+    <footer class="border-t border-slate-800/80 bg-moi-dark/90 py-4 text-center text-xs text-slate-400">
+        <p>© 2026 قيادة قوات الأمن الداخلي - وزارة الداخلية | مرجع الإجابات - النسخة الثانية</p>
+    </footer>
+
+    <script>
+        const qaItems = [
+            {
+                id: 1,
+                section: 1,
+                sectionTitle: "القسم الأول: الرول بلاي والانضباط العسكري (vRP)",
+                category: "مصطلح VDM",
+                question: "شنو يعني VDM في الرول بلاي؟",
+                answer: "صدم شخص أو مركبة عمداً أو بدون مبرر رول بلاي صحيح لإيذائه أو إسقاطه.",
+                note: "الصدم المتعمد أو العشوائي بالمركبة بدون مبرر رول بلاي صحيح يُعد مخالفة."
+            },
+            {
+                id: 2,
+                section: 1,
+                sectionTitle: "القسم الأول: الرول بلاي والانضباط العسكري (vRP)",
+                category: "مصطلح RDM",
+                question: "شنو يعني RDM في الرول بلاي؟",
+                answer: "قتل أو إطلاق نار على شخص بدون مبرر رول بلاي كافٍ أو تهديد مباشر أو إنذار.",
+                note: "لا يجوز إطلاق النار أو القتل دون وجود مبرر رول بلاي أو تهديد مباشر أو إنذار معتبر."
+            },
+            {
+                id: 3,
+                section: 1,
+                sectionTitle: "القسم الأول: الرول بلاي والانضباط العسكري (vRP)",
+                category: "مصطلح LAR / NLR",
+                question: "شنو يعني LAR (أو NLR) في قوانين الرول بلاي؟",
+                answer: "الالتزام بقوانين الحياة والواقعية داخل السيناريو (Live At Roleplay) أو نسيان أحداث الموت/الإغماء وعدم العودة للانتقام من نفس الموقف (NLR).",
+                note: "الالتزام بواقعية الدور داخل المشهد وعدم الانتقام من أحداث ما قبل الإغماء أو الموت."
+            },
+            {
+                id: 4,
+                section: 1,
+                sectionTitle: "القسم الأول: الرول بلاي والانضباط العسكري (vRP)",
+                category: "مفهوم Roleplay",
+                question: "شنو يعني Roleplay (الرول بلاي)؟",
+                answer: "تقمص شخصية افتراضية والتصرف بواقعية ومنطقية حسب قواعد السيرفر وأحداث القصة داخل اللعبة.",
+                note: "أساس الرول بلاي هو التصرف كشخصية واقعية تلتزم بقوانين السيرفر."
+            },
+            {
+                id: 5,
+                section: 1,
+                sectionTitle: "القسم الأول: الرول بلاي والانضباط العسكري (vRP)",
+                category: "الدخول العسكري واللعب مواطن",
+                question: "هل عادي تلعب مواطن وأنت مسجل دخول عسكرية؟",
+                answer: "لا، غير مسموح؛ إذا كنت مسجل دخول عسكرية يجب الالتزام بالعمل والانضباط العسكري، وإذا أردت اللعب مواطن تخرج من الخدمة/الدخول العسكري أولاً.",
+                note: "يجب إنهاء الدخول العسكري قبل اللعب بشخصية مواطن."
+            },
+            {
+                id: 6,
+                section: 1,
+                sectionTitle: "القسم الأول: الرول بلاي والانضباط العسكري (vRP)",
+                category: "التفاخر بالرتبة العسكرية",
+                question: "هل مسموح التفاخر بالرتبة العسكرية أو التعالي بها على المواطنين والزملاء؟",
+                answer: "لا، غير مسموح؛ الرتبة العسكرية تكليف ومسؤولية وانضباط وليست للتفاخر أو التعالي أو استغلال النفوذ.",
+                note: "الرتبة أمانة وانضباط وليست وسيلة للتفاخر أو استغلال الصلاحيات."
+            },
+            {
+                id: 7,
+                section: 1,
+                sectionTitle: "القسم الأول: الرول بلاي والانضباط العسكري (vRP)",
+                category: "مخالفة زميل أو خويك",
+                question: "إذا شفت خويك أو زميلك يسب أو يغلط على واحد، وش التصرف الصحيح؟",
+                answer: "أحفظ تصويري وأروح أفتح تكت (تذكرة) بالطريقة النظامية.",
+                note: "توثيق الموقف بالتصوير ورفع تكت رسمي دون مشاركة في السب أو الغلط."
+            },
+            {
+                id: 8,
+                section: 1,
+                sectionTitle: "القسم الأول: الرول بلاي والانضباط العسكري (vRP)",
+                category: "تقدير الحياة (FearRP)",
+                question: "صوّب عليك مسلحون أسلحتهم وأنت أعزل في موقف رول بلاي، ما التصرف الصحيح وفق تقدير الحياة (FearRP)؟",
+                answer: "رفع اليدين والالتزام بالأوامر المنطقية حفاظاً على حياة الشخصية وعدم التصرف بتهور.",
+                note: "تقدير خطر السلاح والتهديد المباشر على حياة الشخصية واجب في كل سيناريو."
+            },
+            {
+                id: 9,
+                section: 1,
+                sectionTitle: "القسم الأول: الرول بلاي والانضباط العسكري (vRP)",
+                category: "المعلومات الخارجية (MetaGaming)",
+                question: "عرفت معلومة من بث أو محادثة خارج اللعبة عن مكان مطلوبين، هل يجوز استغلالها داخل الرول بلاي؟",
+                answer: "لا، لأن استخدام معلومات خارج اللعبة داخل الشخصية يُعد مخالفة ويفسد واقعية الرول بلاي.",
+                note: "الفصل التام بين ما تعرفه خارج اللعبة وما تعرفه شخصيتك داخل الرول بلاي."
+            },
+            {
+                id: 10,
+                section: 1,
+                sectionTitle: "القسم الأول: الرول بلاي والانضباط العسكري (vRP)",
+                category: "التفاوض وسلامة الرهائن",
+                question: "في سيناريو فيه رهائن محتجزون، ما هي الأولوية الأساسية قبل أي تحرك هجومي؟",
+                answer: "تطويق الموقع، فتح باب التفاوض المنظم، وحماية حياة الرهائن كأولوية قصوى.",
+                note: "سلامة الرهائن والتفاوض المنظم مقدمان على أي اندفاع غير مدروس."
+            },
+            {
+                id: 11,
+                section: 1,
+                sectionTitle: "القسم الأول: الرول بلاي والانضباط العسكري (vRP)",
+                category: "التفتيش والسبب المبرر",
+                question: "متى يكون تفتيش الشخص أو مركبته صحيحاً في الرول بلاي؟",
+                answer: "عند وجود اشتباه مبرر أو حالة تلبس أو إجراء نظامي مبني على أحداث الرول بلاي.",
+                note: "يُمنع التفتيش العشوائي غير المبرر بأحداث أو سبب قانوني."
+            },
+            {
+                id: 12,
+                section: 1,
+                sectionTitle: "القسم الأول: الرول بلاي والانضباط العسكري (vRP)",
+                category: "الانضباط الميداني والتسلسل",
+                question: "إذا اختلف رأيك مع مسؤول الميدان أو ضابط أعلى رتبة أثناء مهمة نشطة، كيف تتصرف؟",
+                answer: "تنفيذ التوجيهات بانضباط أثناء الميدان، وطرح الملاحظات بعد انتهاء المهمة بأسلوب نظامي.",
+                note: "الانضباط أثناء تنفيذ البلاغ يحافظ على التنسيق، والنقاش يكون بعد انتهائه."
+            },
+            {
+                id: 13,
+                section: 2,
+                sectionTitle: "القسم الثاني: بروتوكولات الراديو المعتمدة",
+                category: "مصطلحات الراديو الأساسية",
+                question: "ماذا تقول في الراديو عند إلغاء بلاغك الأخير، وما الرد المعتمد عند استلام أمر أو الإجابة بنعم أو لا؟",
+                answer: "إلغاء البلاغ: (إلغاء آخر البلاغ) | استلام أمر: (علم أو استلمت) | نعم: (صحيح) | لا: (غير صحيح).",
+                note: "التزام المصطلحات المعتمدة يضمن وضوح الردود في الراديو."
+            },
+            {
+                id: 14,
+                section: 2,
+                sectionTitle: "القسم الثاني: بروتوكولات الراديو المعتمدة",
+                category: "بروتوكول المطاردة",
+                question: "ما صيغة بلاغ المطاردة المعتمدة (مثال: وانيت أحمر قرب الملكية، هوية الراكب 32، عدد الراكبين 3)؟",
+                answer: "إلى مركز العمليات (مع ذكر اليونت) جاري مطاردة السيارة، ذكر النوع: (وانيت)، اللون: (أحمر)، المكان: (بالقرب من الملكية)، رقم اللوحة إذا أمكن: (32 هوية الراكب)، عدد الراكبين: (3).",
+                note: "يُذكر: اليونت + النوع + اللون + المكان + رقم اللوحة/هوية الراكب إن أمكن + عدد الراكبين."
+            },
+            {
+                id: 15,
+                section: 2,
+                sectionTitle: "القسم الثاني: بروتوكولات الراديو المعتمدة",
+                category: "بروتوكول الاستيقاف المروري",
+                question: "ما صيغة بلاغ الاستيقاف المروري المعتمدة (مثال: جيب أسود على الشاطئ، هوية الراكب 85، عدد الراكبين 6)؟",
+                answer: "إلى مركز العمليات (مع ذكر اليونت) جاري استيقاف مركبة، مع ذكر: (السبب)، النوع: (جيب)، اللون: (أسود)، المكان: (على الشاطئ)، رقم اللوحة إذا أمكن: (85 هوية الراكب)، عدد الراكبين: (6).",
+                note: "يُذكر: اليونت + السبب + النوع + اللون + المكان + رقم اللوحة/هوية الراكب إن أمكن + عدد الراكبين."
+            },
+            {
+                id: 16,
+                section: 2,
+                sectionTitle: "القسم الثاني: بروتوكولات الراديو المعتمدة",
+                category: "بروتوكول حالات الخطف",
+                question: "ما صيغة بلاغ حالة الخطف المعتمدة لمركز العمليات (مثال: في الصحراء)؟",
+                answer: "إلى مركز العمليات (مع ذكر اليونت) يوجد أمامي حالة خطف، المكان: (في الصحراء)، مع ذكر: (عدد المخطوفين) وذكر: (عدد الخاطفين).",
+                note: "يُذكر: اليونت + المكان + عدد المخطوفين + عدد الخاطفين."
+            },
+            {
+                id: 17,
+                section: 2,
+                sectionTitle: "القسم الثاني: بروتوكولات الراديو المعتمدة",
+                category: "بروتوكول سرقة منزل أو بقالة",
+                question: "ما صيغة بلاغ سرقة منزل أو بقالة المعتمدة (مثال: في المربع السكني)؟",
+                answer: "إلى مركز العمليات (مع ذكر اليونت) يوجد أمامي حالة سرقة منزل / بقالة، المكان: (المربع السكني)، مع ذكر: (عدد المجرمين / الحرامية) وذكر: (عدد الرهائن / المخطوفين إن وجد).",
+                note: "يُذكر: اليونت + نوع السرقة + المكان + عدد المجرمين/الحرامية + عدد الرهائن/المخطوفين إن وجد."
+            },
+            {
+                id: 18,
+                section: 2,
+                sectionTitle: "القسم الثاني: بروتوكولات الراديو المعتمدة",
+                category: "بروتوكول سرقة محل المجوهرات والبنك المركزي",
+                question: "ما صيغة بلاغ سرقة محل مجوهرات أو البنك المركزي المعتمدة؟",
+                answer: "إلى مركز العمليات (مع ذكر اليونت) يوجد أمامي حالة سرقة محل مجوهرات / للبنك المركزي، مع ذكر: (عدد الأشرار / اللصوص) وذكر: (عدد المساكين / الأبرياء إن وجد).",
+                note: "يُذكر: اليونت + نوع السرقة + عدد الأشرار/اللصوص + عدد المساكين/الأبرياء إن وجد."
+            },
+            {
+                id: 19,
+                section: 2,
+                sectionTitle: "القسم الثاني: بروتوكولات الراديو المعتمدة",
+                category: "بروتوكول تجمع العصابات",
+                question: "ما صيغة بلاغ تجمع العصابات المعتمدة (مثال: في المربع السكني)؟",
+                answer: "إلى مركز العمليات (مع ذكر اليونت) يوجد أمامي تجمع عصابات، المكان: (المربع السكني)، مع ذكر: (عدد أفراد العصابات) وذكر: (إن كان بحوزتهم أسلحة).",
+                note: "يُذكر: اليونت + المكان + عدد أفراد العصابات + وجود أسلحة بحوزتهم."
+            },
+            {
+                id: 20,
+                section: 2,
+                sectionTitle: "القسم الثاني: بروتوكولات الراديو المعتمدة",
+                category: "بروتوكول سرقة سيارة",
+                question: "ما صيغة بلاغ سرقة السيارة المعتمدة (مثال: جمني أخضر في جابر الأحمد، هوية الراكب 3، عدد الراكبين 1)؟",
+                answer: "إلى مركز العمليات (مع ذكر اليونت) يوجد أمامي حالة سرقة سيارة، ذكر النوع: (جمني)، اللون: (أخضر)، المكان: (في منطقة جابر الأحمد)، رقم اللوحة إذا أمكن: (3 هوية الراكب)، عدد الراكبين: (1).",
+                note: "يُذكر: اليونت + النوع + اللون + المكان + رقم اللوحة/هوية الراكب إن أمكن + عدد الراكبين."
+            },
+            {
+                id: 21,
+                section: 2,
+                sectionTitle: "القسم الثاني: بروتوكولات الراديو المعتمدة",
+                category: "بروتوكول تبادل إطلاق النار",
+                question: "ما الإجراء وصيغة البلاغ المعتمدة عند تبادل إطلاق نار (مثال: في الجهراء، عدد المجرمين 15، السلاح رشاش)؟",
+                answer: "بعد أخذ الحيطة والحذر تبلغ في الراديو: إلى مركز العمليات (مع ذكر اليونت) يوجد أمامي تبادل إطلاق نار، المكان: (في منطقة الجهراء)، عدد المجرمين: (15)، ذكر نوع السلاح: (رشاش).",
+                note: "أولاً أخذ الحيطة والحذر، ثم ذكر: اليونت + المكان + عدد المجرمين + نوع السلاح."
+            },
+            {
+                id: 22,
+                section: 2,
+                sectionTitle: "القسم الثاني: بروتوكولات الراديو المعتمدة",
+                category: "طلب الدعم وطلب الغفوة (الراحة)",
+                question: "ما هي الصيغة المعتمدة لطلب الدعم وطلب الغفوة، وما هي المدة القصوى للغفوة؟",
+                answer: "للدعم: إلى مركز العمليات (مع ذكر اليونت) أحتاج إلى دعم + السبب + المكان | للغفوة: إلى مركز العمليات (مع ذكر اليونت) أحتاج إلى غفوة + السبب + المدة (15 دقيقة كحد أقصى).",
+                note: "المدة القصوى المعتمدة للغفوة هي 15 دقيقة بعد إبلاغ مركز العمليات."
+            }
+        ];
+
+        const qaListEl = document.getElementById('qa-list');
+        const searchInput = document.getElementById('search-input');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const toggleAnswersBtn = document.getElementById('toggle-answers-btn');
+        const toggleAnswersIcon = document.getElementById('toggle-answers-icon');
+        const toggleAnswersText = document.getElementById('toggle-answers-text');
+
+        let activeSectionFilter = 'all';
+        let answersHidden = false;
+
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.textContent = message;
+            toastIcon.className = type === 'success'
+                ? 'fa-solid fa-circle-check text-emerald-400 text-lg flex-shrink-0'
+                : 'fa-solid fa-circle-info text-moi-gold text-lg flex-shrink-0';
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(window.__toastTimeout);
+            window.__toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 2500);
+        }
+
+        function copyText(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast("تم نسخ الإجابة بنجاح!", "success");
+            } catch (e) {
+                showToast("تعذر النسخ.");
+            }
+            document.body.removeChild(ta);
+        }
+
+        function renderList() {
+            const query = searchInput.value.trim().toLowerCase();
+            const filtered = qaItems.filter(item => {
+                const matchSection = activeSectionFilter === 'all' || String(item.section) === activeSectionFilter;
+                const matchQuery = !query ||
+                    item.question.toLowerCase().includes(query) ||
+                    item.answer.toLowerCase().includes(query) ||
+                    item.category.toLowerCase().includes(query) ||
+                    item.note.toLowerCase().includes(query);
+                return matchSection && matchQuery;
+            });
+
+            qaListEl.innerHTML = '';
+
+            if (filtered.length === 0) {
+                qaListEl.innerHTML = `
+                    <div class="glass-card rounded-2xl p-8 text-center text-slate-300">
+                        <i class="fa-solid fa-circle-exclamation text-moi-gold text-2xl mb-2"></i>
+                        <p class="font-bold">لا توجد نتائج مطابقة لبحثك.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let lastSection = null;
+            filtered.forEach(item => {
+                if (activeSectionFilter === 'all' && item.section !== lastSection) {
+                    lastSection = item.section;
+                    const secBanner = document.createElement('div');
+                    secBanner.className = 'pt-2 pb-1 flex items-center gap-2 text-sm sm:text-base font-black text-moi-gold';
+                    secBanner.innerHTML = `
+                        <i class="${item.section === 1 ? 'fa-solid fa-shield' : 'fa-solid fa-walkie-talkie'}"></i>
+                        <span>${item.sectionTitle}</span>
+                    `;
+                    qaListEl.appendChild(secBanner);
+                }
+
+                const card = document.createElement('article');
+                card.className = 'glass-card rounded-2xl p-5 sm:p-6 transition';
+
+                const answerBody = answersHidden
+                    ? `<div class="p-3.5 rounded-xl bg-moi-dark/80 border border-dashed border-moi-gold/40 text-xs sm:text-sm text-moi-gold font-semibold">
+                           الإجابة مخفية حالياً — اضغط «إظهار الإجابات» أو «عرض الإجابة» للمراجعة.
+                       </div>`
+                    : `<div class="p-4 rounded-xl bg-emerald-950/25 border border-emerald-500/35 text-emerald-200 text-sm sm:text-base font-bold leading-relaxed">
+                           <span class="text-emerald-400 ml-1.5"><i class="fa-solid fa-check-circle"></i> الإجابة:</span>
+                           ${item.answer}
+                       </div>
+                       <p class="mt-2.5 text-xs text-slate-400">
+                           <i class="fa-solid fa-circle-info text-moi-gold ml-1"></i>
+                           ${item.note}
+                       </p>`;
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2.5 py-1 rounded-lg bg-moi-gold/20 border border-moi-gold/40 text-moi-gold font-extrabold text-xs">
+                                س${item.id}
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold">
+                                ${item.category}
+                            </span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            ${answersHidden ? `
+                                <button type="button" class="reveal-single-btn px-3 py-1.5 rounded-lg bg-moi-gold/20 hover:bg-moi-gold/30 border border-moi-gold/40 text-moi-gold text-xs font-bold transition cursor-pointer">
+                                    عرض الإجابة
+                                </button>
+                            ` : ''}
+                            <button type="button" class="copy-single-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
+                                <i class="fa-regular fa-copy text-moi-gold"></i>
+                                <span>نسخ</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <h3 class="text-base sm:text-lg font-extrabold text-white leading-relaxed mb-3.5">
+                        ${item.question}
+                    </h3>
+
+                    <div class="answer-slot">${answerBody}</div>
+                `;
+
+                const copyBtn = card.querySelector('.copy-single-btn');
+                copyBtn.addEventListener('click', () => {
+                    copyText(`س${item.id}: ${item.question}
+الإجابة: ${item.answer}`);
+                });
+
+                const revealBtn = card.querySelector('.reveal-single-btn');
+                if (revealBtn) {
+                    revealBtn.addEventListener('click', () => {
+                        const slot = card.querySelector('.answer-slot');
+                        slot.innerHTML = `
+                            <div class="p-4 rounded-xl bg-emerald-950/25 border border-emerald-500/35 text-emerald-200 text-sm sm:text-base font-bold leading-relaxed">
+                                <span class="text-emerald-400 ml-1.5"><i class="fa-solid fa-check-circle"></i> الإجابة:</span>
+                                ${item.answer}
+                            </div>
+                            <p class="mt-2.5 text-xs text-slate-400">
+                                <i class="fa-solid fa-circle-info text-moi-gold ml-1"></i>
+                                ${item.note}
+                            </p>
+                        `;
+                        revealBtn.remove();
+                    });
+                }
+
+                qaListEl.appendChild(card);
+            });
+        }
+
+        searchInput.addEventListener('input', renderList);
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeSectionFilter = btn.dataset.filter;
+                filterBtns.forEach(b => {
+                    if (b === btn) {
+                        b.className = 'filter-btn flex-1 py-2 px-2.5 rounded-lg text-xs font-extrabold bg-moi-gold text-moi-dark transition cursor-pointer';
+                    } else {
+                        b.className = 'filter-btn flex-1 py-2 px-2.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
+                    }
+                });
+                renderList();
+            });
+        });
+
+        toggleAnswersBtn.addEventListener('click', () => {
+            answersHidden = !answersHidden;
+            if (answersHidden) {
+                toggleAnswersIcon.className = 'fa-solid fa-eye';
+                toggleAnswersText.textContent = 'إظهار الإجابات';
+            } else {
+                toggleAnswersIcon.className = 'fa-solid fa-eye-slash';
+                toggleAnswersText.textContent = 'إخفاء الإجابات';
+            }
+            renderList();
+        });
+
+        renderList();
+    </script>
+</body>
+</html>
